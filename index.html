@@ -1,0 +1,219 @@
+<!DOCTYPE html><html lang="en"><head>
+  
+  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Build a Responsive Sidebar Menu using HTML &amp; CSS</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      display: flex;
+      background-color: #f4f6f9;
+    }
+
+    .responsive-nav {
+      position: relative;
+    }
+
+    .nav-toggle {
+      display: none;
+    }
+
+    .toggle-icon {
+      display: none;
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 100;
+      font-size: 24px;
+      cursor: pointer;
+      color: #333;
+      background: #fff;
+      padding: 10px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .sidebar-content {
+      width: 250px;
+      height: 100vh;
+      background: #2c3e50;
+      position: sticky;
+      top: 0;
+      transition: transform 0.3s ease;
+    }
+
+    .logo {
+      padding: 30px 20px;
+      color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .logo h3 {
+      margin: 0;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      list-style: none;
+      padding: 20px 0;
+      margin: 0;
+    }
+
+    .nav-links li a {
+      display: block;
+      padding: 15px 25px;
+      color: #ecf0f1;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .nav-links li a i {
+      margin-right: 15px;
+      width: 20px;
+      text-align: center;
+    }
+
+    .nav-links li a:hover {
+      background: #34495e;
+      padding-left: 30px;
+    }
+
+    .page-content {
+      flex: 1;
+      padding: 40px;
+    }
+
+    @media (max-width: 768px) {
+      .toggle-icon {
+        display: block;
+      }
+      
+      .sidebar-content {
+        position: fixed;
+        left: 0;
+        transform: translateX(-100%);
+        z-index: 99;
+      }
+      
+      .nav-toggle:checked ~ .sidebar-content {
+        transform: translateX(0);
+      }
+      
+      .page-content {
+        padding-top: 80px;
+      }
+    }
+  </style>
+
+            <meta name="description" content="A beautiful component imported via Developer Studio AI.">
+            <meta name="robots" content="index, follow">
+            <meta property="og:title" content="How to Build a Responsive Sidebar Menu using HTML &amp; CSS">
+            <meta property="og:description" content="A beautiful component imported via Developer Studio AI.">
+            <meta property="og:image" content="https://codescompiler.com/images/posts/how-to-build-a-responsive-sidebar-menu-using-html-css-1.png">
+            <meta name="twitter:card" content="summary_large_image">
+            <meta name="twitter:title" content="How to Build a Responsive Sidebar Menu using HTML &amp; CSS">
+            <meta name="twitter:description" content="A beautiful component imported via Developer Studio AI.">
+            <meta name="twitter:image" content="https://codescompiler.com/images/posts/how-to-build-a-responsive-sidebar-menu-using-html-css-1.png">
+          </head>
+<body>
+
+<!-- ── CODESCOMPILER DEMO HEADER ── -->
+<style>
+  #cc-demo-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    height: 48px;
+    background: #1a1b26;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: white;
+    box-sizing: border-box;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999999;
+  }
+  #cc-demo-header a { text-decoration: none; color: white; }
+  .cc-logo { font-size: 14px; font-weight: 900; }
+  .cc-logo span { color: #04aa6d; }
+  .cc-sep { width: 1px; height: 20px; background: rgba(255,255,255,0.12); margin: 0 12px; }
+  .cc-title { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.65); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cc-actions { display: flex; gap: 8px; }
+  .cc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    color: rgba(255,255,255,0.7);
+  }
+  .cc-btn:hover { background: rgba(255,255,255,0.15); color: white; }
+  .cc-btn svg { width: 14px; height: 14px; }
+  @media (max-width: 600px) {
+    .cc-title { display: none; }
+    .cc-btn span { display: none; }
+  }
+</style>
+<header id="cc-demo-header">
+  <div style="display: flex; align-items: center; overflow: hidden;">
+    <a href="https://codescompiler.com" class="cc-logo" target="_blank" rel="dofollow"><span>Codes</span>Compiler</a>
+    <div class="cc-sep"></div>
+    <h1 class="cc-title" title="How to Build a Responsive Sidebar Menu using HTML & CSS" style="margin: 0; font-size: 13px; font-weight: 600;">📺 How to Build a Responsive Sidebar Menu using HTML & CSS</h1>
+  </div>
+  <div class="cc-actions">
+    <a href=" https://codescompiler.com/blog/how-to-build-a-responsive-sidebar-menu-using-html-css-1" class="cc-btn" target="_blank" rel="dofollow" title="Read the full post">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
+      <span>Back to Post</span>
+    </a>
+    <a href="index.html" class="cc-btn" target="_blank" download="how-to-build-a-responsive-sidebar-menu-using-html-css-1.html" title="Download source file">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+      <span>Download</span>
+    </a>
+    <button onclick="document.getElementById('cc-demo-header').style.display='none'" class="cc-btn" title="Hide header for fullscreen view">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l5-5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+      <span>Fullscreen</span>
+    </button>
+  </div>
+</header>
+<!-- ================================== -->
+
+  <nav class="responsive-nav">
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <label for="nav-toggle" class="toggle-icon">
+      <i class="fas fa-bars"></i>
+    </label>
+    
+    <div class="sidebar-content">
+      <div class="logo">
+        <h3>RespoMenu</h3>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#"><i class="fas fa-desktop"></i> Dashboard</a></li>
+        <li><a href="#"><i class="fas fa-image"></i> Gallery</a></li>
+        <li><a href="#"><i class="fas fa-bell"></i> Notifications</a></li>
+        <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="page-content">
+    <h1>Responsive Content</h1>
+    <p>Resize the window to see the sidebar transform into a hamburger menu on smaller screens.</p>
+  </main>
+
+
+</body></html>
